@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-cloud"
+version = "0.1.0"
+description = "Enterprise Agentic AI Platform for Cloud Engineering"
+requires-python = ">=3.12,<3.13"
+
+dependencies = [
+    "boto3",
+    "strands-agents",
+    "pydantic>=2",
+    "pydantic-settings>=2"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
