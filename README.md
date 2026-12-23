@@ -56,6 +56,13 @@ The platform aims to transform business requirements into secure, validated and 
 - Cost-conscious development
 - Incremental implementation
 
+## Standard validation sequence
+ruff check --fix src tests scripts
+ruff format src tests scripts
+ruff check src tests scripts
+ruff format --check src tests scripts
+python -m pytest
+
 ## Implementation Progress
 
 | Component | Status |

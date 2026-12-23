@@ -1,4 +1,3 @@
-
 from functools import lru_cache
 from typing import Literal
 
@@ -62,8 +61,7 @@ class Settings(BaseSettings):
         """Generate an environment-specific resource name."""
 
         if not component or any(
-            not part.isascii() or not part.isalnum()
-            or part != part.lower()
+            not part.isascii() or not part.isalnum() or part != part.lower()
             for part in component.split("-")
         ):
             raise ValueError(

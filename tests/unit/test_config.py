@@ -1,4 +1,3 @@
-
 import pytest
 from pydantic import ValidationError
 
@@ -92,18 +91,19 @@ def test_invalid_resource_prefix():
 def test_resource_name():
     settings = Settings(_env_file=None)
 
-    assert settings.resource_name("gateway") == (
-        "agentic-dev-gateway"
-    )
+    assert settings.resource_name("gateway") == ("agentic-dev-gateway")
 
 
 def test_resource_name_with_underscore():
     settings = Settings(_env_file=None)
 
-    assert settings.resource_name(
-        "architect",
-        separator="_",
-    ) == "agentic_dev_architect"
+    assert (
+        settings.resource_name(
+            "architect",
+            separator="_",
+        )
+        == "agentic_dev_architect"
+    )
 
 
 def test_production_resource_name():
@@ -112,18 +112,19 @@ def test_production_resource_name():
         _env_file=None,
     )
 
-    assert settings.resource_name("gateway") == (
-        "agentic-prod-gateway"
-    )
+    assert settings.resource_name("gateway") == ("agentic-prod-gateway")
 
 
 def test_multiword_component():
     settings = Settings(_env_file=None)
 
-    assert settings.resource_name(
-        "deployment-workflow",
-        separator="_",
-    ) == "agentic_dev_deployment_workflow"
+    assert (
+        settings.resource_name(
+            "deployment-workflow",
+            separator="_",
+        )
+        == "agentic_dev_deployment_workflow"
+    )
 
 
 @pytest.mark.parametrize(
