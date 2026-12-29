@@ -70,8 +70,9 @@ python -m pytest
 | Project initialization | Completed |
 | GitHub integration | Completed |
 | Configuration management | Completed |
-| Foundation model integration | Planned |
-| Architecture Agent | Planned |
+| Foundation model integration | Completed |
+| Architecture Agent | Completed |
+| Structured agent output | Planned |
 | Agent tools and verification | Planned |
 | AgentCore Runtime | Planned |
 | MCP and AgentCore Gateway | Planned |
